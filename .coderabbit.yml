@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-AR
+tone_instructions: "Sé directo y técnico. Prioriza bugs, seguridad y regresiones. Sugiere mejoras solo cuando tengan impacto claro."
+early_access: false
+reviews:
+  profile: assertive
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  changed_files_summary: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "El título debe ser corto, específico y describir el cambio real."
+    description:
+      mode: warning
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/.next/**"
+    - "!**/test-results/**"
+    - "!**/playwright-report/**"
+    - "!**/tsconfig.tsbuildinfo"
+  path_instructions:
+    - path: "src/**"
+      instructions: "Revisa bugs, seguridad, validación de input, manejo de secretos, accesibilidad y regresiones. En código server/Supabase, cuida auth, autorización, exposición de datos y uso correcto de claves."
+    - path: "e2e/**"
+      instructions: "Revisa que los tests e2e cubran el comportamiento cambiado y sean estables (selectores, waits, aislamiento)."
+    - path: ".github/workflows/**"
+      instructions: "Revisa seguridad de Actions: permisos mínimos, pinning de acciones, secretos y comportamiento en forks/PRs."
+    - path: "supabase/**"
+      instructions: "Revisa migraciones SQL por seguridad, backward compatibility, RLS/policies y efectos en datos."
+chat:
+  auto_reply: true
+  art: false
+knowledge_base:
+  opt_out: false
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "**/AGENTS.md"
+issue_enrichment:
+  planning:
+    enabled: true
+    auto_planning:
+      enabled: true
+      labels:
+        - "coderabbit-plan"
+code_generation:
+  docstrings:
+    path_instructions:
+      - path: "**/*.{ts,tsx}"
+        instructions: "Docstrings/comentarios solo cuando agreguen contrato o comportamiento no obvio; evita ruido."
+  unit_tests:
+    path_instructions:
+      - path: "**/*.{ts,tsx}"
+        instructions: "Genera tests enfocados en el comportamiento cambiado, casos borde y regresiones."
